@@ -1,0 +1,36 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo-sec">
+            <a routerLink="/products" class="nav-logo">
+                NONNY STORES
+            </a>
+            
+        </div>
+<ul class="nav-menu">
+                <li class="nav-item">
+                    <a routerLink="/products" class="nav-link" routerLinkActive="active">Entertainment</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/products" class="nav-link" routerLinkActive="active">Fashion</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/products" class="nav-link" routerLinkActive="active">Devices</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/products" class="nav-link" routerLinkActive="active">Accessories</a>
+                </li>
+            </ul>
+
+        <div class="nav-icons">
+            <div class="nav-i" routerLink="/cart" *ngIf="authService.isLoggedIn()">
+                <p>🛒 Cart <span class="red-count" *ngIf="cartCount > 0">{{cartCount}}</span></p>
+            </div>
+            <div class="nav-i logout-btn" *ngIf="authService.isLoggedIn()" (click)="logout()">
+                <p>Logout</p>
+            </div>
+            <div class="nav-i login-btn" *ngIf="!authService.isLoggedIn()" routerLink="/login">
+                <p>Login</p>
+            </div>
+        </div>
+    </div>
+</nav>

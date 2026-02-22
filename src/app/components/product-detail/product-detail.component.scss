@@ -1,0 +1,37 @@
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 3rem;
+  text-align: center;
+  
+  .error-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .error-message {
+    color: #d32f2f;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    max-width: 500px;
+    background-color: #ffebee;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #d32f2f;
+  }
+  
+  p {
+    font-size: 1rem;
+    color: #666;
+  }
+}

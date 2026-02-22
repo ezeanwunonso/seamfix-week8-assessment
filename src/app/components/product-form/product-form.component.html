@@ -1,0 +1,181 @@
+<div class="form-container">
+  <div class="form-wrapper">
+    <h1>Create New Product</h1>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="isSubmitting" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Creating product...</p>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-group">
+        <label for="name">Product Name <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="name" 
+          formControlName="name" 
+          placeholder="Enter product name"
+          [class.invalid]="isFieldInvalid('name')"
+        >
+        <div *ngIf="isFieldInvalid('name')" class="error-message">
+          {{ getFieldError('name') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          rows="4" 
+          placeholder="Enter product description"
+          [class.invalid]="isFieldInvalid('description')"
+        ></textarea>
+        <div *ngIf="isFieldInvalid('description')" class="error-message">
+          {{ getFieldError('description') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price <span class="required">*</span></label>
+        <input 
+          type="number" 
+          id="price" 
+          formControlName="price" 
+          placeholder="Enter price (minimum 50)"
+          [class.invalid]="isFieldInvalid('price')"
+        >
+        <div *ngIf="isFieldInvalid('price')" class="error-message">
+          {{ getFieldError('price') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category <span class="required">*</span></label>
+        <select 
+          id="category" 
+          formControlName="category"
+          [class.invalid]="isFieldInvalid('category')"
+        >
+          <option value="">Select a category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Books">Books</option>
+          <option value="Home & Garden">Home & Garden</option>
+          <option value="Sports">Sports</option>
+          <option value="Toys">Toys</option>
+        </select>
+        <div *ngIf="isFieldInvalid('category')" class="error-message">
+          {{ getFieldError('category') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">Image URL <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="imageUrl" 
+          formControlName="imageUrl" 
+          placeholder="https://example.com/image.jpg"
+          [class.invalid]="isFieldInvalid('imageUrl')"
+        >
+        <div *ngIf="isFieldInvalid('imageUrl')" class="error-message">
+          {{ getFieldError('imageUrl') }}
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" formControlName="inStock">
+          In Stock
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Rating (0-5)</label>
+        <input 
+          type="number" 
+          id="rating" 
+          formControlName="rating" 
+          min="0" 
+          max="5" 
+          step="0.1"
+          placeholder="Enter rating"
+          [class.invalid]="isFieldInvalid('rating')"
+        >
+        <div *ngIf="isFieldInvalid('rating')" class="error-message">
+          {{ getFieldError('rating') }}
+        </div>
+      </div>
+
+      <div class="properties-section">
+        <h2>Product Properties</h2>
+        <div formArrayName="properties">
+          <div *ngFor="let property of properties.controls; let i = index" class="property-group">
+            <div [formGroupName]="i" class="property-fields">
+              <div class="form-group">
+                <label [for]="'color-' + i">Color <span class="required">*</span></label>
+                <input 
+                  [id]="'color-' + i"
+                  type="text" 
+                  formControlName="color" 
+                  placeholder="Enter color"
+                  [class.invalid]="isPropertyFieldInvalid(i, 'color')"
+                >
+                <div *ngIf="isPropertyFieldInvalid(i, 'color')" class="error-message">
+                  Color is required
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label [for]="'weight-' + i">Weight <span class="required">*</span></label>
+                <input 
+                  [id]="'weight-' + i"
+                  type="text" 
+                  formControlName="weight" 
+                  placeholder="Enter weight (e.g., 500g)"
+                  [class.invalid]="isPropertyFieldInvalid(i, 'weight')"
+                >
+                <div *ngIf="isPropertyFieldInvalid(i, 'weight')" class="error-message">
+                  Weight is required
+                </div>
+              </div>
+
+              <button 
+                type="button" 
+                class="btn-remove" 
+                (click)="removeProperty(i)"
+                [disabled]="properties.length === 1"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add" (click)="addProperty()">
+          + Add Property
+        </button>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="productForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Creating...' : 'Create Product' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

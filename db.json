@@ -1,0 +1,85 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Headphones",
+      "description": "Premium noise-cancelling wireless headphones with 30-hour battery life",
+      "price": 199.99,
+      "category": "Electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
+      "inStock": true,
+      "rating": 4.5
+    },
+    {
+      "id": "2",
+      "name": "Smart Watch",
+      "description": "Feature-rich smartwatch with health tracking and notifications",
+      "price": 300,
+      "category": "Electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop",
+      "inStock": true,
+      "rating": 4.7
+    },
+    {
+      "id": "3",
+      "name": "Laptop Stand",
+      "description": "Ergonomic aluminum laptop stand with adjustable height",
+      "price": 49.99,
+      "category": "Accessories",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1576697010739-6373b63f3204?w=500&auto=format&fit=crop",
+      "inStock": true,
+      "rating": 4.3
+    },
+    {
+      "id": "4",
+      "name": "Mechanical Keyboard",
+      "description": "RGB backlit mechanical keyboard with customizable keys",
+      "price": 129.99,
+      "category": "Electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=300&fit=crop",
+      "inStock": true,
+      "rating": 4.6
+    },
+    {
+      "id": "5",
+      "name": "Wireless Mouse",
+      "description": "Ergonomic wireless mouse with precision tracking",
+      "price": 39.99,
+      "category": "Electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=300&fit=crop",
+      "inStock": true,
+      "rating": 4.4
+    },
+    {
+      "id": "6",
+      "name": "USB-C Hub",
+      "description": "Multi-port USB-C hub with HDMI and SD card reader",
+      "price": 59.99,
+      "category": "Accessories",
+      "imageUrl": "https://plus.unsplash.com/premium_photo-1761043248662-42f371ad31b4?w=500&auto=format&fit=crop",
+      "inStock": true,
+      "rating": 4.2
+    },
+    {
+      "id": "7",
+      "name": "Webcam HD",
+      "description": "High-definition webcam with auto-focus and built-in microphone",
+      "price": 89.99,
+      "category": "Electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop",
+      "inStock": true,
+      "rating": 4.5
+    },
+    {
+      "id": "8",
+      "name": "Desk Lamp",
+      "description": "LED desk lamp with adjustable brightness and color temperature",
+      "price": 34.99,
+      "category": "Accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=300&fit=crop",
+      "inStock": false,
+      "rating": 4.1
+    }
+    
+  ]
+}

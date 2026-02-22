@@ -1,0 +1,73 @@
+<div class="product-list-container">
+  
+  
+  <div class="search-info" *ngIf="searchTerm">
+    <p>Showing {{ filteredProducts.length }} results for "{{ searchTerm }}"</p>
+  </div>
+
+  
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+
+  
+  <div class="products-grid" *ngIf="!loading">
+    <div 
+      *ngFor="let product of filteredProducts"
+      class="product-wrapper"
+    >
+      <div 
+        class="product-card"
+        [class.selected-card]="isSelected(product.id)"
+        [routerLink]="['/products', product.id]"
+        [queryParams]="{ category: product.category }"
+      >
+        
+        <div class="product-image-wrapper">
+          <img 
+            [src]="product.imageUrl" 
+            [alt]="product.name"
+            class="product-image"
+          />
+          <span 
+            class="stock-badge"
+            [class.in-stock]="product.inStock"
+            [class.out-of-stock]="!product.inStock"
+          >
+            {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+          </span>
+        </div>
+
+        
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-description">{{ product.description }}</p>
+          
+          <div class="product-footer">
+            <span class="product-price">{{ product.price | currency }}</span>
+            <span class="product-rating">⭐ {{ product.rating }}</span>
+          </div>
+
+          
+          <button 
+            class="select-btn"
+            [class.selected]="isSelected(product.id)"
+            (click)="onProductSelect(product, $event)"
+          >
+            {{ isSelected(product.id) ? '✓ Selected' : 'Select Product' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="no-results" *ngIf="!loading && filteredProducts.length === 0">
+    <div class="no-results-icon">🔍</div>
+    <h3>No products found</h3>
+    <p *ngIf="searchTerm">No products match your search "{{ searchTerm }}"</p>
+    <p *ngIf="!searchTerm">No products available at the moment.</p>
+  </div>
+
+</div>
